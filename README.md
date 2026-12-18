@@ -16,3 +16,8 @@ Chat text is sent to Google Gemini. Question text is not sent to Google Analytic
 
 ## License
 No open-source license has been selected. Obtain the owner's permission before reusing the code.
+
+
+
+## Shared quota migration (draft)
+The chat now additionally requires UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN for an atomic Redis budget: ten requests per client per minute and 1,000 globally per UTC day. Configure a separate preview Redis database before testing; missing quota configuration fails closed with 503. Only hashed client identifiers are stored, with TTLs. The original per-process guard remains a cheap first check. Test the Redis Lua command and both exhausted-budget paths in preview before merging. No live credentials were changed. Run node --test tests/*.test.cjs. Provider quotas and billing limits remain required.

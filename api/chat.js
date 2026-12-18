@@ -1,3 +1,4 @@
+const { reserveQuota } = require('../server/quota.cjs');
 // Best-effort per-instance protection. Configure a shared hosting rate limit too.
 const buckets = new Map();
 function allowRequest(req) {
@@ -40,6 +41,15 @@ module.exports = async function handler(req, res) {
         if (!apiKey) {
             console.error('ERROR: GEMINI_API_KEY is missing from Vercel Environment Variables.');
             return res.status(500).json({ error: 'API key not configured in Vercel settings.' });
+        }
+
+        try {
+            if (!await reserveQuota(req)) {
+                res.setHeader('Retry-After', '60');
+                return res.status(429).json({error:'Chat limit reached. Please try later.'});
+            }
+        } catch {
+            return res.status(503).json({error:'Chat is temporarily unavailable.'});
         }
 
         const systemPrompt = `## SYSTEM PROMPT — SHUBHADITYA'S DIGITAL TWIN
@@ -313,3 +323,4 @@ Then provide contact:
         return res.status(500).json({ error: 'Internal Server Error' });
     }
 };
+
