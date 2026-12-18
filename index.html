@@ -526,7 +526,6 @@
                     </nav>
                     <div class="sb-contact">
                       <a class="clink" href="mailto:shubhadityashubham@gmail.com"><span>✉</span>shubhadityashubham@gmail.com</a>
-                      <a class="clink" href="tel:+919389478989"><span>◎</span>+91 93894 78989</a>
                       <a class="clink" href="https://linkedin.com/in/shubhaditya-shubham" target="_blank"><span>⬡</span>linkedin/shubhaditya-shubham</a>
                     </div>
                   </aside>
@@ -1096,7 +1095,7 @@
                     termInput.value='';
 
                     if (typeof gtag === 'function') {
-                      gtag('event', 'terminal_question_asked', { question_text: q });
+                      gtag('event', 'terminal_question_asked', { question_length: q.length });
                     }
 
                     document.getElementById('term-chips').style.display='none';
